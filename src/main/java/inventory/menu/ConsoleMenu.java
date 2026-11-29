@@ -124,7 +124,7 @@ public class ConsoleMenu {
 
     private void handleSaveAndExit() {
 
-        System.out.println("Mentve!");
+        System.out.println("Kilépve!");
     }
 
     // keeps asking while the input is empty
