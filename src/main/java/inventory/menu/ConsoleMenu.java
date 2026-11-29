@@ -1,0 +1,152 @@
+package inventory.menu;
+
+import inventory.model.Product;
+import inventory.service.Inventory;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Scanner;
+
+/**
+ * Console menu - This is the only class that reads inputs
+ * It calls Inventory, catches exceptions
+ */
+public class ConsoleMenu {
+
+    private final Inventory inventory;
+    private final Scanner scanner;
+
+    public ConsoleMenu(Inventory inventory, Scanner scanner) {
+        this.inventory = inventory;
+
+        this.scanner = scanner;
+    }
+
+    public void run() {
+        boolean running = true;
+        while (running) {
+            printMenu();
+            int choice = readInt("Válassz: ");
+            try {
+                switch (choice) {
+                    case 1 -> handleAddProduct();
+                    case 2 -> handleRemoveProduct();
+                    case 3 -> handleStockIn();
+                    case 4 -> handleSell();
+                    case 5 -> handleListAll();
+                    case 6 -> handleFindByBarcode();
+                    case 7 -> {
+                        handleSaveAndExit();
+                        running = false;
+                    }
+                    default -> System.out.println("Érvénytelen. Válassz mást!");
+                }
+            } catch (RuntimeException e) {
+                System.out.println(
+                        "Hiba: " + e.getMessage());
+            }
+        }
+    }
+
+    private void printMenu() {
+        System.out.println();
+        System.out.println("1. Termék hozzáadása");
+        System.out.println("2. Termék törlése");
+        System.out.println("3. Termék darabszám növelése");
+        System.out.println("4. ELADÁS");
+        System.out.println("5. Termékek kilistázása");
+        System.out.println("6. Keresés kód alapján");
+        System.out.println("7. Kilépés");
+    }
+
+    private void handleAddProduct() {
+        //       create a Product and add it to the inventory
+        String barcode = readLine("Vonalkód: ");
+        if (!barcode.matches("\\d+")) {
+            throw new IllegalArgumentException("A vonalkód csak számjegyekből állhat!");
+        }
+
+        String name = readLine("Név: ");
+        int price = readInt("Ár: ");
+        int quantity = readInt("Mennyiség: ");
+
+        Product product = new Product(barcode, name, price, quantity);
+        inventory.addProduct(product);
+        System.out.println("Termék hozzáadva: " + product);
+    }
+
+    // It removes product from inventory
+    private void handleRemoveProduct() {
+        String barcode = readLine("Vonalkód: ");
+        inventory.removeProduct(barcode);
+        System.out.println("Termék törölve: " + barcode);
+    }
+
+    // Increases quantity of product
+    private void handleStockIn() {
+        String barcode = readLine("Vonalkód: ");
+        int amount = readInt("Mennyiség: ");
+        inventory.stockIn(barcode, amount);
+        System.out.println("Termék darabszáma növelve!");
+    }
+
+    // Decreases quantity of product
+    private void handleSell() {
+        String barcode = readLine("Vonalkód: ");
+        int amount = readInt("Mennyiség: ");
+        inventory.sell(barcode, amount);
+        System.out.println("Eladva: " + barcode + " Mennyiség: " + amount + " db");
+
+    }
+
+    private void handleListAll() {
+        List<Product> all = inventory.listAll();
+        if (all.isEmpty()) {
+            System.out.println("A raktár üres!");
+            return;
+        }
+        for (Product product : all) {
+            System.out.println(product);
+        }
+        System.out.println("Készletérték: " + inventory.totalValue() + " Ft");
+    }
+
+    private void handleFindByBarcode() {
+        String barcode = readLine("Vonalkód: ");
+        Optional<Product> found = inventory.findByBarcode(barcode);
+
+        if (found.isPresent()) {
+            System.out.println(found.get());
+        } else {
+            System.out.println("Nincs ilyen termék!");
+        }
+    }
+
+    private void handleSaveAndExit() {
+
+        System.out.println("Mentve!");
+    }
+
+    // keeps asking while the input is empty
+    private String readLine(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = scanner.nextLine().trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+        }
+    }
+
+    // keeps asking while the input is not a number
+    private int readInt(String prompt) {
+        while (true) {
+            String line = readLine(prompt);
+            try {
+                return Integer.parseInt(line);
+            } catch (NumberFormatException e) {
+                System.out.println("Számot írj be!");
+            }
+        }
+    }
+}
