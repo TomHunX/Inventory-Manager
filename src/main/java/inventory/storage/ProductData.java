@@ -10,7 +10,7 @@ public record ProductData(
         Integer quantity
 ) {
 
-    // Convert a product into a format we can save
+    // Convert a product into a format
     public static ProductData fromProduct(Product product) {
 
         return new ProductData(
@@ -18,6 +18,23 @@ public record ProductData(
                 product.getName(),
                 product.getPrice(),
                 product.getQuantity()
+        );
+    }
+
+    // Rebuild a product from the saved data
+    public Product toProduct() {
+
+        if (price == null || quantity == null) {
+            throw new IllegalArgumentException(
+                    "Hiányzik az ár vagy a mennyiség"
+            );
+        }
+
+        return new Product(
+                barcode,
+                name,
+                price,
+                quantity
         );
     }
 }
