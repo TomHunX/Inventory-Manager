@@ -1,24 +1,38 @@
-# RAKTÁRKEZELŐ ALKALMAZÁS
+# INVENTORY MANAGER
 
-A programot elsősorban a strukturált tervezés gyakorlására készítettem
+A simple inventory management application written in Java. I started this project to improve my Java skills and structured thinking.
 
-## Funkciók
-- Termékek hozzáadása és törlése
-- Termékek mennyiségének növelése és eladása
-- Termékek kilistázása névvel és összértékkel 
-- Keresés vonalkód alapján
-- Hibakezelések: szám helyett betű, nem számjegyekből áll a vonalkód, negatív ár vagy mennyiség, több eladandó termék, mint amennyi a raktáron van, nem található termék, duplikált termék
+## Features
+- Add and remove products
+- Increase stock and sell products
+- List all products and calculate total value
+- Find products by barcode
+- Save and load inventory data in JSON
+- Exception handling
 
-## Felépítés
-- Product - A termék adatai és szabályai
-- Inventory - Raktárkezelés műveletei
-- ConsoleMenu - Konzolos menü, ez kommunikál a felhasználóval
-- Kivételkezelések - Saját kivételek
+## Project structure
+- Product - Product data and rules
+- Inventory - Inventory handling
+- ConsoleMenu - Console menu where the user can choose operations
+- InventoryStorage - Saving and loading products
+- ProductData - Product data for JSON storage
+- Custom exceptions
 
-## Hogyan futtasd
-Java 21 vagy újabb kell hozzá, és pl.: IntelliJ-ben a Main.java futtatásával
+## Technologies
+- Java 21
+- Maven
+- Jackson
+- JUnit 5
 
-## Tervek
+## How to run
+1. Clone the repository
+2. Open the project
+3. Load Maven dependencies
+4. Run Main.java
 
-- Tesztek
-- Mentés fájlba, továbbá fájl beolvasás
+## Plans
+- Automatic saving after changes
+- Spring Boot migration
+- REST API
+- PostgreSQL integration
+- Web frontend
