@@ -40,10 +40,22 @@ public class ConsoleMenu {
 
                 switch (choice) {
 
-                    case 1 -> handleAddProduct();
-                    case 2 -> handleRemoveProduct();
-                    case 3 -> handleStockIn();
-                    case 4 -> handleSell();
+                    case 1 -> {
+                        handleAddProduct();
+                        saveChanges();
+                    }
+                    case 2 -> {
+                        handleRemoveProduct();
+                        saveChanges();
+                    }
+                    case 3 -> {
+                        handleStockIn();
+                        saveChanges();
+                    }
+                    case 4 -> {
+                        handleSell();
+                        saveChanges();
+                    }
                     case 5 -> handleListAll();
                     case 6 -> handleFindByBarcode();
 
@@ -212,4 +224,10 @@ public class ConsoleMenu {
             }
         }
     }
+    private void saveChanges()throws IOException {
+        storage.save(inventory);
+        System.out.println("Változás mentve!");
+    }
+
+
 }
